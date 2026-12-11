@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    network_mode: host
+    volumes:
+      - /ruta/config:/config
+      - /ruta/cache:/cache
+      - /ruta/media:/media
+    environment:
+      - TZ=Europe/Madrid
+      - JELLYFIN_PublishedServerUrl=https://tu-dominio.com
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/vcsm:/dev/vcsm
+      - /dev/vchiq:/dev/vchiq
